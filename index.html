@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMB Past Questions Quiz</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f3f8;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #1a237e;
+  }
+
+  .question {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  }
+
+  label {
+    display: block;
+    padding: 4px 0;
+  }
+
+  button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+  }
+
+  button:hover {
+    background: #0056b3;
+  }
+
+  #result {
+    background: #e9ffe9;
+    border: 1px solid #a8e6a8;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+
+  #result h2 {
+    text-align: center;
+  }
+
+  .correct {
+    color: green;
+  }
+
+  .wrong {
+    color: red;
+  }
+</style>
+</head>
+<body>
+
+<h1>JAMB Past Questions Quiz</h1>
+
+<div id="quiz"></div>
+
+<button id="submitBtn">Submit Answers</button>
+
+<div id="result"></div>
+
+<script>
+// ============================
+// REAL JAMB-STYLE QUESTIONS
+// ============================
+const questions = [
+  { question: "1. What is the capital of Nigeria?", options: ["Lagos", "Abuja", "Kano", "Ibadan"], answer: "Abuja" },
+  { question: "2. Who discovered the sea route to India?", options: ["Christopher Columbus", "Vasco da Gama", "Marco Polo", "Ferdinand Magellan"], answer: "Vasco da Gama" },
+  { question: "3. The chemical symbol for water is?", options: ["H2O", "CO2", "O2", "NaCl"], answer: "H2O" },
+  { question: "4. The organ that pumps blood in the body is?", options: ["Heart", "Liver", "Lungs", "Kidney"], answer: "Heart" },
+  { question: "5. Who wrote 'Things Fall Apart'?", options: ["Wole Soyinka", "Chinua Achebe", "Ngugi wa Thiong'o", "Ben Okri"], answer: "Chinua Achebe" },
+  { question: "6. Simplify: 2x + 3x =", options: ["5x", "6x", "2x", "x"], answer: "5x" },
+  { question: "7. What is the smallest unit of life?", options: ["Organ", "Tissue", "Cell", "Organism"], answer: "Cell" },
+  { question: "8. The process by which plants make food is called?", options: ["Respiration", "Photosynthesis", "Evaporation", "Transpiration"], answer: "Photosynthesis" },
+  { question: "9. The largest ocean in the world is?", options: ["Atlantic", "Indian", "Pacific", "Arctic"], answer: "Pacific" },
+  { question: "10. The first President of Nigeria was?", options: ["Tafawa Balewa", "Obasanjo", "Nnamdi Azikiwe", "Awolowo"], answer: "Nnamdi Azikiwe" },
+  { question: "11. What is the plural of 'child'?", options: ["Childs", "Children", "Childes", "Childrens"], answer: "Children" },
+  { question: "12. Which gas do humans exhale?", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], answer: "Carbon dioxide" },
+  { question: "13. The currency used in Japan is?", options: ["Dollar", "Yen", "Euro", "Won"], answer: "Yen" },
+  { question: "14. Which planet is known as the Red Planet?", options: ["Earth", "Venus", "Mars", "Jupiter"], answer: "Mars" },
+  { question: "15. The boiling point of water is?", options: ["0°C", "50°C", "100°C", "200°C"], answer: "100°C" },
+  { question: "16. Nigeria gained independence in what year?", options: ["1950", "1960", "1970", "1980"], answer: "1960" },
+  { question: "17. The opposite of 'difficult' is?", options: ["Hard", "Tough", "Easy", "Strong"], answer: "Easy" },
+  { question: "18. Which element is essential for respiration?", options: ["Nitrogen", "Hydrogen", "Oxygen", "Helium"], answer: "Oxygen" },
+  { question: "19. What is the square root of 64?", options: ["6", "7", "8", "9"], answer: "8" },
+  { question: "20. Who invented the telephone?", options: ["Albert Einstein", "Alexander Graham Bell", "Thomas Edison", "Isaac Newton"], answer: "Alexander Graham Bell" }
+];
+
+// ============================
+// CREATE QUIZ USING DOM
+// ============================
+const quizContainer = document.getElementById("quiz");
+
+questions.forEach((q, index) => {
+  const questionDiv = document.createElement("div");
+  questionDiv.className = "question";
+
+  const questionText = document.createElement("h3");
+  questionText.textContent = q.question;
+  questionDiv.appendChild(questionText);
+
+  q.options.forEach(option => {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "question" + index;
+    radio.value = option;
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(option));
+    questionDiv.appendChild(label);
+  });
+
+  quizContainer.appendChild(questionDiv);
+});
+
+// ============================
+// HANDLE SUBMIT & DISPLAY RESULT
+// ============================
+document.getElementById("submitBtn").addEventListener("click", () => {
+  let score = 0;
+  let resultHTML = "<h2>Results:</h2>";
+
+  questions.forEach((q, index) => {
+    const selected = document.querySelector(`input[name="question${index}"]:checked`);
+    const userAnswer = selected ? selected.value : "Not answered";
+
+    if (userAnswer === q.answer) {
+      score++;
+      resultHTML += `<p><strong>${q.question}</strong><br>
+      <span class="correct">Your Answer: ${userAnswer} ✅</span></p>`;
+    } else {
+      resultHTML += `<p><strong>${q.question}</strong><br>
+      <span class="wrong">Your Answer: ${userAnswer}</span><br>
+      <span class="correct">Correct Answer: ${q.answer}</span></p>`;
+    }
+  });
+
+  resultHTML += `<h3>Your Final Score: ${score} / ${questions.length}</h3>`;
+  document.getElementById("result").innerHTML = resultHTML;
+});
+</script>
+
+</body>
+</html>
